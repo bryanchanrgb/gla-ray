@@ -23,6 +23,11 @@ export function useCharm(): UseCharmReturn {
 
   useEffect(() => {
     async function load() {
+      if (__DEV__) {
+        await AsyncStorage.removeItem(STORAGE_KEY);
+        setState('idle');
+        return;
+      }
       try {
         const raw = await AsyncStorage.getItem(STORAGE_KEY);
         if (raw) {
