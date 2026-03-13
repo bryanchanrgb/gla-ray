@@ -34,8 +34,8 @@ gla-ray/
 ├── hooks/
 │   └── useCharm.ts        # Charm state: load, save, expiry check
 ├── assets/
-│   ├── charm.png          # Static placeholder image (user-supplied)
-│   └── bowl-chime.mp3     # Meditation bowl chime sound
+│   ├── charm.jpg          # Static placeholder image (user-supplied)
+│   └── bowl-chime.m4a     # Meditation bowl chime sound
 └── constants/
     └── messages.ts        # Placeholder mystical message string
 ```
@@ -87,7 +87,7 @@ The effect simulates the user's point of view rising to the stars — not object
 ## Charm Display
 
 - **Card style:** Dark, earthy-mystical (deep teal / warm amber-dark tones), soft shadow and golden border glow.
-- **Charm image:** `charm.png` centered, roughly square, with glowing golden shadow border.
+- **Charm image:** `charm.jpg` centered, roughly square, with glowing golden shadow border.
 - **Date:** Formatted as `Month DD, YYYY` (e.g., `March 13, 2026`), muted gold serif-style font, below image.
 - **Mystical message:** Static placeholder string: `"The cosmos holds your path in light."` Centered, soft italic, below date.
 - No interactions on the charm display — view only.

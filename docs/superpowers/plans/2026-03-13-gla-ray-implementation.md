@@ -20,8 +20,8 @@
 | `components/CharmDisplay.tsx` | Charm card: image + date + message, purely presentational |
 | `hooks/useCharm.ts` | State machine (`loading/idle/charmed`), AsyncStorage read/write, expiry check |
 | `constants/messages.ts` | Placeholder mystical message string |
-| `assets/charm.png` | User-supplied static placeholder image |
-| `assets/bowl-chime.mp3` | Meditation bowl chime audio |
+| `assets/charm.jpg` | User-supplied static placeholder image |
+| `assets/bowl-chime.m4a` | Meditation bowl chime audio |
 | `__tests__/useCharm.test.ts` | Hook unit tests |
 | `__tests__/CharmButton.test.tsx` | Button render/interaction tests |
 | `__tests__/CharmDisplay.test.tsx` | Charm card render tests |
@@ -403,7 +403,7 @@ export function CharmDisplay({ date, message }: CharmDisplayProps) {
       <View style={styles.imageWrapper}>
         <Image
           testID="charm-image"
-          source={require('../assets/charm.png')}
+          source={require('../assets/charm.jpg')}
           style={styles.image}
           resizeMode="contain"
         />
@@ -459,7 +459,7 @@ const styles = StyleSheet.create({
 });
 ```
 
-> Note: `assets/charm.png` must exist for the import to resolve at runtime. For tests, the image import is mocked by Jest's module transformer — tests will pass even without the file present.
+> Note: `assets/charm.jpg` must exist for the import to resolve at runtime. For tests, the image import is mocked by Jest's module transformer — tests will pass even without the file present.
 
 - [ ] **Step 4: Run tests to confirm they pass**
 
@@ -765,7 +765,7 @@ export default function HomeScreen() {
     // Play bowl chime — fire and forget, silent on failure
     try {
       const { sound } = await Audio.Sound.createAsync(
-        require('../assets/bowl-chime.mp3'),
+        require('../assets/bowl-chime.m4a'),
         { shouldPlay: true }
       );
       sound.setOnPlaybackStatusUpdate((status) => {
@@ -893,24 +893,24 @@ git commit -m "feat: implement HomeScreen with camera-ascent animation sequence"
 ### Task 9: Assets
 
 **Files:**
-- Create: `assets/charm.png` (user-supplied)
-- Create: `assets/bowl-chime.mp3` (user-supplied)
+- Create: `assets/charm.jpg` (user-supplied)
+- Create: `assets/bowl-chime.m4a` (user-supplied)
 
-- [ ] **Step 1: Add charm.png**
+- [ ] **Step 1: Add charm.jpg**
 
-Place your `charm.png` file in the `assets/` directory. It should be a roughly square image (recommended: 512×512 or larger). The app displays it at 240×240.
+Place your `charm.jpg` file in the `assets/` directory. It should be a roughly square image (recommended: 512×512 or larger). The app displays it at 240×240.
 
-- [ ] **Step 2: Add bowl-chime.mp3**
+- [ ] **Step 2: Add bowl-chime.m4a**
 
 Place a meditation bowl chime `.mp3` audio file in the `assets/` directory. Any short (1–5 second) bowl chime recording works. Free sources: freesound.org (search "singing bowl"), zapsplat.com.
 
 - [ ] **Step 3: Verify assets are referenced correctly**
 
 The `app/index.tsx` references:
-- `require('../assets/bowl-chime.mp3')`
+- `require('../assets/bowl-chime.m4a')`
 
 The `components/CharmDisplay.tsx` references:
-- `require('../assets/charm.png')`
+- `require('../assets/charm.jpg')`
 
 Both must exist before running the app. Metro bundler will error if either file is missing at bundle time.
 
@@ -929,7 +929,7 @@ Open on a device or simulator. Test the following:
 - [ ] **Step 5: Commit assets and finalize**
 
 ```bash
-git add assets/charm.png assets/bowl-chime.mp3
+git add assets/charm.jpg assets/bowl-chime.m4a
 git commit -m "feat: add charm image and bowl chime audio assets"
 ```
 
