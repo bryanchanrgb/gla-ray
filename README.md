@@ -1,50 +1,56 @@
-# Welcome to your Expo app 👋
+# Gla-Ray
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+> May the galaxy give you a ray of power.
 
-## Get started
+A daily lucky charm app for iOS and Android. Press a button once a day to receive your charm — a meditation bowl chime plays, the screen rises toward the stars, and your charm card is revealed. The charm lasts until midnight.
 
-1. Install dependencies
+## Features
 
-   ```bash
-   npm install
-   ```
+- One button, one charm, one day
+- Bowl chime sound + shake animation + camera-ascent transition
+- Charm card with image, today's date, and a mystical message
+- Charm persists across app restarts; expires at midnight
+- Graceful fallback if audio or storage is unavailable
 
-2. Start the app
+## Stack
 
-   ```bash
-   npx expo start
-   ```
+- [Expo](https://expo.dev) SDK 55 (managed workflow, TypeScript)
+- [Expo Router](https://expo.github.io/router) — single screen
+- [react-native-reanimated](https://docs.swmansion.com/react-native-reanimated/) — animations
+- [expo-av](https://docs.expo.dev/versions/latest/sdk/av/) — audio
+- [@react-native-async-storage/async-storage](https://react-native-async-storage.github.io/async-storage/) — persistence
 
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+## Getting Started
 
 ```bash
-npm run reset-project
+npm install
+npx expo start
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+Scan the QR code with [Expo Go](https://expo.dev/go) (v55+) or open in a simulator.
 
-## Learn more
+## Project Structure
 
-To learn more about developing your project with Expo, look at the following resources:
+```
+app/
+  index.tsx          # Home screen: animation orchestration
+  _layout.tsx        # Root layout (header hidden)
+components/
+  CharmButton.tsx    # Generate button (presentational)
+  CharmDisplay.tsx   # Charm card: image + date + message (presentational)
+hooks/
+  useCharm.ts        # State machine + AsyncStorage persistence
+constants/
+  messages.ts        # Placeholder mystical message
+assets/
+  charm.jpg          # Charm image
+  bowl-chime.m4a     # Meditation bowl chime audio
+```
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+## Running Tests
 
-## Join the community
+```bash
+npx jest
+```
 
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+15 tests across 3 suites (useCharm, CharmButton, CharmDisplay).
